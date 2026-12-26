@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DSA Mentor AI</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-icon"></></div>
+        <div>
+          <div class="brand-title">DSA Mentor AI</div>
+          <div class="brand-sub">Strict DSA Instructor</div>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <button class="nav-btn active" data-view="ask">Ask a Question</button>
+        <button class="nav-btn" data-view="history">History (<span id="historyCount">0</span>)</button>
+        <button class="nav-btn" data-view="guide">How It Works</button>
+      </nav>
+
+      <div class="sidebar-card">
+        <div class="card-label">Popular DSA Topics</div>
+        <div class="topic-list" id="topicList">
+          <button class="topic-btn" data-prompt="Explain binary search step by step with a simple example">Binary Search</button>
+          <button class="topic-btn" data-prompt="How does a stack work and when should I use it?">Stacks & Queues</button>
+          <button class="topic-btn" data-prompt="Explain recursion with factorial and base case">Recursion Patterns</button>
+          <button class="topic-btn" data-prompt="Explain merge sort time and space complexity simply">Merge Sort</button>
+          <button class="topic-btn" data-prompt="What is dynamic programming and how do I spot it?">Dynamic Programming</button>
+        </div>
+      </div>
+
+      <div class="sidebar-footer">DSA Mentor v1.0 • Gemini API</div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <h1 id="pageTitle">DSA Instructor AI</h1>
+          <p class="subtitle">Ask Data Structures & Algorithms questions for simple explanations. Off-topic questions get roasted.</p>
+        </div>
+        <div class="topbar-actions">
+          <button class="btn btn-ghost" id="themeToggle">Light Mode</button>
+          <button class="btn btn-ghost" id="clearHistoryBtn">Clear History</button>
+        </div>
+      </header>
+
+      <section class="api-bar">
+        <label for="apiKeyInput">Gemini API Key</label>
+        <input
+          type="password"
+          id="apiKeyInput"
+          placeholder="Paste your Gemini API key here (stays in browser memory / localStorage)..."
+          autocomplete="off"
+        />
+        <button class="btn btn-secondary" id="toggleKeyBtn" type="button">Show</button>
+        <span class="status-pill" id="keyStatus">No key set</span>
+      </section>
+
+      <section id="view-ask" class="view active">
+        <div class="stats-row">
+          <div class="stat-card">
+            <div class="stat-value" id="dsaSolvedCount">0</div>
+            <div class="stat-label">DSA Queries Answered</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="roastCount">0</div>
+            <div class="stat-label">Dumb Questions Caught</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="activeModelLabel">Auto</div>
+            <div class="stat-label">Last Model Used</div>
+          </div>
+        </div>
+
+        <div class="prompt-box">
+          <div class="prompt-header">
+            <span>Your DSA Question</span>
+            <div class="quick-tests">
+              <button class="chip-btn" id="testOffTopicBtn" type="button">Test Off-Topic ("How are you?")</button>
+              <button class="chip-btn" id="testDsaBtn" type="button">Test DSA ("Linked list vs Array")</button>
+            </div>
+          </div>
+
+          <textarea
+            id="questionInput"
+            rows="4"
+            placeholder="e.g., Explain time complexity of bubble sort, or how BFS works on a graph..."
+          ></textarea>
+
+          <div class="prompt-footer">
+            <span class="hint" id="statusText">Ready</span>
+            <button class="btn btn-primary" id="askBtn" type="button">Ask Instructor</button>
+          </div>
+        </div>
+
+        <div class="response-card" id="responseCard">
+          <div class="response-header">
+            <span class="response-title">Instructor Response</span>
+            <span class="model-badge" id="responseBadge">Waiting for question</span>
+          </div>
+          <div class="response-body" id="responseBody">
+            Ask a DSA question above to get a clear, simple explanation—or ask something random and see what happens.
+          </div>
+        </div>
+      </section>
+
+      <section id="view-history" class="view">
+        <div class="panel">
+          <h2>Question History</h2>
+          <div id="historyList" class="history-list">
+            <p class="muted">No questions asked yet.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="view-guide" class="view">
+        <div class="panel">
+          <h2>How This Instructor Works</h2>
+          <ul class="guide-list">
+            <li><strong>DSA topics only:</strong> Arrays, strings, linked lists, stacks, queues, trees, graphs, heaps, hashing, sorting, searching, recursion, greedy, and dynamic programming.</li>
+            <li><strong>Non-DSA questions:</strong> If you ask anything outside DSA (like greetings, weather, or general chat), it is instructed to reply: <em>"You dumb ask me some sensible question"</em>.</li>
+            <li><strong>Automatic model fallback:</strong> If a model returns a temporary <code>503</code> high-demand or <code>429</code> rate-limit error, it automatically tries the next model in the list.</li>
+          </ul>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
